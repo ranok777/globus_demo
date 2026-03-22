@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Сниппет анимации глобуса</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body, html { margin: 0; padding: 0; background-color: #1a1a1a; font-family: sans-serif; overflow-x: hidden; }
+
+        .section-intro {
+            padding: 20px 20px 20px 20px;
+            text-align: center;
+            color: #888;
+        }
+
+            .section-globe {
+            width: 100%;
+            height: 800px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 90%;
+            background: transparent;
+        }
+
+            .section-contacts {
+            position: relative;
+            z-index: 10;
+            background-color: #f5f5f5; 
+            margin-top: -400px; 
+            padding: 80px 20px;
+            min-height: 32vh;
+            text-align: center;
+            color: #333;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+    <section class="section-intro">
+        <div class="container">
+            <p>Просто предыдущий блок</p>
+        </div>
+    </section>
+
+    <section class="section-globe">
+        <model-viewer 
+            src="Globe.glb" 
+            environment-intensity="0" 
+            exposure="2.5"
+            tone-mapping="neutral"
+            camera-target="0m 0.1m 0m"
+            camera-orbit="0deg 90deg 3.8m"
+            min-camera-orbit="auto 0deg 3.8m"
+            max-camera-orbit="auto 180deg 3.8m"
+            
+            interpolation-decay="200"
+            
+            camera-controls
+            disable-zoom
+            disable-pan
+            interaction-prompt="none"
+            auto-rotate
+            rotation-per-second="10deg"
+            auto-rotate-delay="0">
+        </model-viewer>
+    </section>
+
+    <section class="section-contacts">
+        <div class="container">
+            <h2>Последующий блок</h2>
+            <p>Бла бла бла</p>
+        </div>
+    </section>
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</body>
+</html>
